@@ -98,6 +98,9 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
                 <img
                   src={stage.poster}
                   alt={stage.title}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   className="w-full h-full object-cover object-top scale-105 opacity-75"
                 />
               )}
@@ -149,14 +152,14 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
             <AnimatedSectionTitle
               as="h1"
               segments={[
-                { text: 'Entrenamiento con ', accent: false },
-                { text: 'criterio atlético', accent: true },
-                { text: ', fuerza real y estética sostenible.', accent: false },
+                { text: 'Fuerza real, ', accent: false },
+                { text: 'método claro', accent: true },
+                { text: ' y estética atlética.', accent: false },
               ]}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold leading-[1.02] text-[#F4F2F8]"
+              className="font-display text-[clamp(1.95rem,7.4vw,4.15rem)] font-extrabold leading-[1.06] tracking-tight text-[#F4F2F8] max-w-[16ch] sm:max-w-none"
             />
 
-            <p className="text-base sm:text-lg text-[#A7ADBE] max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-[#A7ADBE] max-w-2xl leading-relaxed">
               Soy <strong className="text-[#F4F2F8] font-semibold">Mel Vitorgan</strong>. Diseño programas de
               fuerza, recomposición corporal y preparación competitiva con seguimiento cercano, datos claros y cero
               improvisación.
@@ -210,15 +213,14 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
               />
               <div className="relative glass-panel rounded-[2rem] p-3 overflow-hidden">
                 <div className="relative aspect-[4/5] rounded-[1.45rem] overflow-hidden bg-[#161616]">
-                  <video
-                    poster="/media/mel2.jpg"
-                    muted
-                    loop
-                    playsInline
+                  <img
+                    src="/media/mel2.jpg"
+                    alt="Mel Vitorgan · Atleta NPC"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-top"
-                  >
-                    {/* Reemplazar por <source src="/media/mel-hero-reel.mp4" type="video/mp4" /> */}
-                  </video>
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#12151C] via-[#12151C]/20 to-transparent" />
 
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
@@ -264,7 +266,7 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
               <AnimatedSectionTitle
                 as="h2"
                 text="Del gimnasio a la tarima: precisión sin obsesión."
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F2F8]"
+                className="font-display text-[clamp(1.65rem,6vw,3rem)] leading-[1.1] font-bold text-[#F4F2F8]"
               />
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[#A7ADBE] leading-relaxed">
@@ -300,6 +302,8 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
                 <img
                   src="/media/mel.jpg"
                   alt="Mel Vitorgan en tarima Wellness"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12151C]/90 via-[#12151C]/15 to-transparent" />
@@ -319,11 +323,11 @@ export default function ScrollWorldSection({ onNavigate, reducedMotion }) {
 
             <div className="glass-panel rounded-3xl p-3">
               <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#161616]">
-                <video
-                  poster="/media/mel-evolucion.jpg"
-                  muted
-                  loop
-                  playsInline
+                <img
+                  src="/media/mel-evolucion.jpg"
+                  alt="Mel Vitorgan · NPC Argentina 3 años de evolución"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12151C]/90 via-[#12151C]/15 to-transparent" />

@@ -240,7 +240,7 @@ export default function AthleteHubSection({ logbook, onAddLogEntry, onDeleteLogE
   return (
     <section
       id="herramientas"
-      className="relative z-10 py-24 sm:py-28 px-4 sm:px-8 lg:px-16 bg-[#12151C]/88 backdrop-blur-[2px] border-t border-white/5"
+      className="section-perf relative z-10 py-20 sm:py-28 px-4 sm:px-8 lg:px-16 bg-[#12151C]/88 backdrop-blur-[2px] border-t border-white/5"
     >
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Header */}
@@ -252,7 +252,7 @@ export default function AthleteHubSection({ logbook, onAddLogEntry, onDeleteLogE
             <AnimatedSectionTitle
               as="h2"
               text="Tu consola de entrenamiento en el gimnasio."
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F2F8]"
+              className="font-display text-[clamp(1.65rem,6vw,3rem)] leading-[1.1] font-bold text-[#F4F2F8]"
             />
           </div>
           <p className="text-sm text-[#A7ADBE] max-w-md">

@@ -1,18 +1,19 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import SideIndicator from './components/SideIndicator';
 import ScrollWorldSection from './components/ScrollWorldSection';
-import CalculatorsSection from './components/CalculatorsSection';
-import AthletesCarousel3D from './components/AthletesCarousel3D';
-import AthleteHubSection from './components/AthleteHubSection';
-import PlansSection from './components/PlansSection';
-import BotDrawer from './components/BotDrawer';
-import Footer from './components/Footer';
 import { loadLogbook, saveLogbook } from './utils/storage';
 import { SECTION_LINKS } from './data/siteData';
+
+const CalculatorsSection = lazy(() => import('./components/CalculatorsSection'));
+const AthletesCarousel3D = lazy(() => import('./components/AthletesCarousel3D'));
+const AthleteHubSection = lazy(() => import('./components/AthleteHubSection'));
+const PlansSection = lazy(() => import('./components/PlansSection'));
+const BotDrawer = lazy(() => import('./components/BotDrawer'));
+const Footer = lazy(() => import('./components/Footer'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,11 +90,8 @@ export default function App() {
     };
   }, [reducedMotion]);
 
-  // Track active section
+  // Track active section (including lazy-mounted sections via MutationObserver)
   useEffect(() => {
-    const elements = SECTION_LINKS.map((s) => document.getElementById(s.id)).filter(Boolean);
-    if (elements.length === 0) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -109,8 +107,21 @@ export default function App() {
       }
     );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const observeAll = () => {
+      SECTION_LINKS.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) observer.observe(el);
+      });
+    };
+
+    observeAll();
+    const mut = new MutationObserver(observeAll);
+    mut.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mut.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   // Persist logbook changes
@@ -161,19 +172,23 @@ export default function App() {
 
       <main className="relative z-10">
         <ScrollWorldSection onNavigate={handleNavigate} reducedMotion={reducedMotion} />
-        <CalculatorsSection onSaveToLogbook={handleAddLogEntry} onNavigate={handleNavigate} />
-        <AthletesCarousel3D reducedMotion={reducedMotion} />
-        <AthleteHubSection
-          logbook={logbook}
-          onAddLogEntry={handleAddLogEntry}
-          onDeleteLogEntry={handleDeleteLogEntry}
-          onClearLogbook={handleClearLogbook}
-        />
-        <PlansSection onOpenBot={() => setBotOpen(true)} />
+        <Suspense fallback={<div className="min-h-[40vh]" />}>
+          <CalculatorsSection onSaveToLogbook={handleAddLogEntry} onNavigate={handleNavigate} />
+          <AthletesCarousel3D reducedMotion={reducedMotion} />
+          <AthleteHubSection
+            logbook={logbook}
+            onAddLogEntry={handleAddLogEntry}
+            onDeleteLogEntry={handleDeleteLogEntry}
+            onClearLogbook={handleClearLogbook}
+          />
+          <PlansSection onOpenBot={() => setBotOpen(true)} />
+        </Suspense>
       </main>
 
-      <Footer />
-      <BotDrawer open={botOpen} onToggle={setBotOpen} onNavigate={handleNavigate} />
+      <Suspense fallback={null}>
+        <Footer />
+        <BotDrawer open={botOpen} onToggle={setBotOpen} onNavigate={handleNavigate} />
+      </Suspense>
     </div>
   );
 }

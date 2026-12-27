@@ -40,7 +40,7 @@ export default function PlansSection({ onOpenBot }) {
   return (
     <section
       id="planes"
-      className="relative z-10 py-24 sm:py-28 px-4 sm:px-8 lg:px-16 bg-gradient-to-b from-[#12151C]/88 to-[#161616]/94 border-t border-white/5"
+      className="section-perf relative z-10 py-20 sm:py-28 px-4 sm:px-8 lg:px-16 bg-gradient-to-b from-[#12151C]/88 to-[#161616]/94 border-t border-white/5"
     >
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Heading */}
@@ -52,7 +52,7 @@ export default function PlansSection({ onOpenBot }) {
             <AnimatedSectionTitle
               as="h2"
               text="Elegí tu modalidad y activá tu bloque hoy."
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F2F8]"
+              className="font-display text-[clamp(1.65rem,6vw,3rem)] leading-[1.1] font-bold text-[#F4F2F8]"
             />
           </div>
           <p className="text-sm text-[#A7ADBE] max-w-md">

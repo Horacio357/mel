@@ -136,7 +136,7 @@ export default function AthletesCarousel3D({ reducedMotion }) {
             <AnimatedSectionTitle
               as="h2"
               text="Atletas & procesos reales en perspectiva."
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F4F2F8]"
+              className="font-display text-[clamp(1.65rem,6vw,3rem)] leading-[1.1] font-bold text-[#F4F2F8]"
             />
             <p className="text-sm text-[#A7ADBE]">
               Deslizá con el dedo o usá las flechas para rotar el arco 3D. Tocá la tarjeta frontal para ver el
@@ -268,6 +268,8 @@ export default function AthletesCarousel3D({ reducedMotion }) {
                       src={athlete.image}
                       alt={`${athlete.name} — ${athlete.program}`}
                       draggable={false}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#12151C] via-[#12151C]/20 to-transparent" />
