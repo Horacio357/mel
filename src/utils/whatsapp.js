@@ -1,0 +1,22 @@
+import { BRAND_CONFIG } from '../data/siteData';
+
+export function buildWhatsAppUrl(message) {
+  const encoded = encodeURIComponent(message);
+  return `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encoded}`;
+}
+
+export async function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand('copy');
+  document.body.removeChild(textarea);
+  return ok;
+}
